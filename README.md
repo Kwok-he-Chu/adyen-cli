@@ -17,7 +17,20 @@ cd src/
 
 go run ./adyen-cli specs
 
-go run ./adyen-cli request --spec ./adyen-openapi/json/CheckoutService-v72 --method POST --path /payments --api-key "$ADYEN_API_KEY" --body '{"amount":{"currency":"USD","value":1000},"reference":"Your order number","paymentMethod":{"type":"scheme","number":"test_4111111111111111","expiryMonth":"test_03","expiryYear":"test_2030","holderName":"John Smith","cvc":"test_737"},"returnUrl":"https://your-company.example.com/...","merchantAccount":"$ADYEN_MERCHANT_ACCOUNT"}'
+go run ./adyen-cli request --spec ./adyen-openapi/json/CheckoutService-v72 --method POST --path /payments --api-key "$ADYEN_API_KEY" --body '{"amount":{"currency":"USD","value":1000},"reference":"Your order number","paymentMethod":{"type":"scheme","number":"test_4111111111111111","expiryMonth":"test_03","expiryYear":"test_2030","holderName":"John Smith","cvc":"test_737"},"returnUrl":"https://your-company.example.com/...","merchantAccount":"..."}'
+```
+
+Example using the local Adyen CLI to create a payment link:
+
+```sh
+cd src/
+
+go run ./adyen-cli request \
+  --spec ./adyen-openapi/json/CheckoutService-v72 \
+  --method POST \
+  --path /paymentLinks \
+  --api-key "$ADYEN_API_KEY" \
+  --body '{"amount":{"currency":"EUR","value":1000},"reference":"Example Link-ORDER-12345","merchantAccount":"...","returnUrl":"https://adyen.com"}'
 ```
 
 If you export `ADYEN_API_KEY`, you can omit `--api-key`. To pass it from shell:
@@ -44,7 +57,7 @@ Prerequisites:
 
 ```sh
 export ADYEN_MANAGEMENT_API_KEY=<your-management-api-key>
-ADYEN_MERCHANT_ACCOUNT=<YOUR_ADYEN_MERCHANT_ACCOUNT>
+export ADYEN_MERCHANT_ACCOUNT=<YOUR_ADYEN_MERCHANT_ACCOUNT>
 ```
 
 ### 1. `create-merchant-api-credential`
@@ -224,9 +237,9 @@ cd src/
 
 go run ./adyen-cli setup-integration \
   --management-api-key "$ADYEN_MANAGEMENT_API_KEY" \
-  --merchant-account  AdyenAccount815ECOM \
+  --merchant-account  "$ADYEN_MERCHANT_ACCOUNT" \
   --webhook-url  https://adyen.com \
-  --allowed-origin       http://localhost:3000
+  --allowed-origin https://*.github.dev/
 ```
 
 Optional flags:
@@ -243,7 +256,7 @@ Optional flags:
 On success the command prints a ready-to-use `.env` block:
 
 ```
-ADYEN_API_KEY=AQE...
+ADYEN_API_KEY=A....
 ADYEN_CLIENT_KEY=test_...
 ADYEN_HMAC_KEY=ABC123...
 ADYEN_MERCHANT_ACCOUNT=YOUR_ADYEN_MERCHANT_ACCOUNT
